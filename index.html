@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="John Paulo S. Moral">
+  <title>Dolce Drip — Ice cream with a big personality</title>
+  <meta name="claude:search" content="A playful ice cream shop landing page for an invented brand, Dolce Drip. Visitors scroll through a hero with a floating cartoon cone, crossing marquee bands, a cone that splits into scoops and rebuilds on scroll, and a turning wheel of ice cream cones. Cream, pink, mint and cocoa colors with chunky rounded headings, flavor cards, a story band, a newsletter form and a footer.">
+  <!-- In VS Code you can delete the claude:search line above; it only labels the online preview. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header container">
+    <a href="#top" class="logo">dolce<span>drip</span></a>
+    <nav class="nav">
+      <a href="#flavors">Flavors</a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Find us</a>
+    </nav>
+    <a href="#flavors" class="btn btn-dark">Order a scoop <span class="cart-count" id="cartCount" hidden>0</span></a>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="top" class="hero container">
+    <div class="hero-text anim-up">
+      <p class="pill">Small-batch • Made daily</p>
+      <h1>Ice cream with a big personality.</h1>
+      <p class="hero-sub">Bold flavors, loud colors and zero boring scoops. Churned fresh every morning and served with attitude.</p>
+      <div class="hero-actions">
+        <a href="#flavors" class="btn btn-pink btn-lg grow">See the flavors</a>
+        <a href="#visit" class="btn btn-outline btn-lg">Find a shop</a>
+      </div>
+    </div>
+
+    <div class="hero-art anim-up delay">
+      <div class="blob">
+        <svg class="cone" viewBox="0 0 240 320" aria-hidden="true">
+          <path d="M70 170 L120 310 L170 170 Z" fill="#E8A65A" stroke="#3B1F1A" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M85 190 L155 260 M155 190 L95 250 M120 175 L150 220 M120 175 L92 222" stroke="#3B1F1A" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="120" cy="150" r="58" fill="#7BD8B5" stroke="#3B1F1A" stroke-width="6"/>
+          <circle cx="120" cy="88" r="50" fill="#FF6FA8" stroke="#3B1F1A" stroke-width="6"/>
+          <path d="M78 160 q8 26 18 0 q10 30 22 0 q10 22 22 0 q8 18 18 0" fill="#7BD8B5" stroke="#3B1F1A" stroke-width="6" stroke-linejoin="round"/>
+          <circle cx="105" cy="82" r="6" fill="#3B1F1A"/>
+          <circle cx="137" cy="82" r="6" fill="#3B1F1A"/>
+          <path d="M108 100 q13 12 26 0" fill="none" stroke="#3B1F1A" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="120" cy="34" r="12" fill="#E0357A" stroke="#3B1F1A" stroke-width="5"/>
+          <path d="M120 22 q6 -16 18 -18" fill="none" stroke="#3B1F1A" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="badge">New<br>flavor<br>drop!</div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE BANDS (content is duplicated by script.js) ===== -->
+  <div class="bands">
+    <div class="band band-pink">
+      <div class="track reverse" aria-hidden="true">
+        <span class="chunk">CONE OR CUP? <i class="star">✦</i> SPRINKLES ON TOP <i class="star">✦</i> ONE MORE SCOOP <i class="star">✦</i></span>
+      </div>
+    </div>
+    <div class="band band-dark">
+      <div class="track">
+        <span class="chunk">STRAWBERRY SASS <i class="star">✦</i> MINT CONDITION <i class="star">✦</i> CHOCO DRAMA <i class="star">✦</i> MANGO TANGO <i class="star">✦</i> COOKIE CRUSH <i class="star">✦</i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCROLL SCOOP: the cone splits apart and rebuilds as you scroll ===== -->
+  <section class="scoop-scroll" id="scoopScroll" aria-label="How we build a cone">
+    <div class="scoop-sticky container">
+      <div class="scoop-copy">
+        <p class="pill">Scroll to build it</p>
+        <h2>Stacked with <br>personality.</h2>
+        <p class="scoop-sub">Three scoops, one crunchy cone, zero rules. Keep scrolling and watch it come apart, then come back together.</p>
+        <div class="scoop-progress" aria-hidden="true"><span id="scoopBar"></span></div>
+      </div>
+
+      <div class="scoop-stage" id="scoopStage">
+        <img class="piece piece-top"    src="images/scoop-top.webp"    alt="">
+        <img class="piece piece-middle" src="images/scoop-middle.webp" alt="">
+        <img class="piece piece-bottom" src="images/scoop-bottom.webp" alt="">
+        <img class="piece piece-cone"   src="images/cone.webp"         alt="Triple-scoop rainbow ice cream cone">
+
+        <span class="tag tag-top">Berry swirl</span>
+        <span class="tag tag-middle">Mango cream</span>
+        <span class="tag tag-bottom">Rainbow blend</span>
+        <span class="tag tag-cone">Crispy waffle cone</span>
+
+        <i class="sprinkle" style="--x:-30; --y:-40; --r:30;  --c:#FF6FA8"></i>
+        <i class="sprinkle" style="--x:34;  --y:-30; --r:-50; --c:#7BD8B5"></i>
+        <i class="sprinkle" style="--x:-38; --y:8;   --r:70;  --c:#FFB84D"></i>
+        <i class="sprinkle" style="--x:40;  --y:16;  --r:15;  --c:#6C8CFF"></i>
+        <i class="sprinkle" style="--x:-22; --y:36;  --r:-20; --c:#E0357A"></i>
+        <i class="sprinkle" style="--x:26;  --y:42;  --r:80;  --c:#7BD8B5"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FLAVOR WHEEL: cones ride a turning arc while you scroll ===== -->
+  <section class="wheel-section" id="wheelSection" aria-label="Flavor wheel">
+    <div class="wheel-stage" id="wheelStage">
+
+      <!-- big rotating disc with curved text -->
+      <div class="wheel-disc" id="wheelDisc" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000">
+          <defs><path id="discPath" d="M500,500 m-410,0 a410,410 0 1,1 820,0 a410,410 0 1,1 -820,0"/></defs>
+          <circle cx="500" cy="500" r="500" fill="#3B1F1A"/>
+          <text font-family="Bagel Fat One, sans-serif" font-size="78" fill="#FFC6DD" letter-spacing="10">
+            <textPath href="#discPath">SCOOP • SMILE • REPEAT • SCOOP • SMILE • REPEAT • </textPath>
+          </text>
+        </svg>
+      </div>
+
+      <!-- cones (positioned by script.js) -->
+      <div class="pints" id="pints">
+        <img class="pint" src="images/cone-dragonfruit.webp" alt="Dragon Berry ice cream cone" data-name="Dragon Berry" data-price="₱119" data-desc="Dragon fruit with fresh blueberries.">
+        <img class="pint" src="images/cone-strawberry.webp" alt="Strawberry Sass ice cream cone" data-name="Strawberry Sass" data-price="₱95" data-desc="Sweet berries with a cheeky tang.">
+        <img class="pint" src="images/cone-mango.webp" alt="Mango Tango ice cream cone" data-name="Mango Tango" data-price="₱95" data-desc="Ripe mango with a sprig of mint.">
+        <img class="pint" src="images/cone-pistachio.webp" alt="Pistachio Pop ice cream cone" data-name="Pistachio Pop" data-price="₱129" data-desc="Roasted pistachio, extra crunchy.">
+        <img class="pint" src="images/cone-almond.webp" alt="Almond Cloud ice cream cone" data-name="Almond Cloud" data-price="₱115" data-desc="Toasted almond cream, light as air.">
+      </div>
+
+      <a href="#flavors" class="wheel-cta" id="wheelCta">● Discover the flavor</a>
+
+      <div class="wheel-caption">
+        <h3 id="wheelName">Dragon Berry</h3>
+        <p class="wheel-price" id="wheelPrice">₱119</p>
+        <p id="wheelDesc">Dragon fruit with fresh blueberries.</p>
+        <p class="wheel-hint">Scroll to discover</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FLAVORS ===== -->
+  <section id="flavors" class="flavors container">
+    <div class="section-head">
+      <h2>Meet the flavors</h2>
+      <p>Each one has its own mood. Pick the one that matches yours.</p>
+    </div>
+
+    <div class="flavor-grid">
+      <article class="card" style="--bg:#FFC6DD; --scoop:#FF6FA8">
+        <div class="card-art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#scoop"/></svg></div>
+        <h3>Strawberry Sass</h3>
+        <p>Sweet berries with a cheeky tang.</p>
+        <div class="card-foot"><span class="price">₱95</span><button type="button" class="btn btn-dark btn-sm add-scoop">Add scoop</button></div>
+      </article>
+
+      <article class="card" style="--bg:#C9F0E0; --scoop:#7BD8B5">
+        <div class="card-art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#scoop"/></svg></div>
+        <h3>Mint Condition</h3>
+        <p>Fresh mint and dark chocolate chips.</p>
+        <div class="card-foot"><span class="price">₱99</span><button type="button" class="btn btn-dark btn-sm add-scoop">Add scoop</button></div>
+      </article>
+
+      <article class="card" style="--bg:#E8D2C4; --scoop:#8A5A44">
+        <div class="card-art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#scoop"/></svg></div>
+        <h3>Choco Drama</h3>
+        <p>Triple chocolate. Very extra.</p>
+        <div class="card-foot"><span class="price">₱109</span><button type="button" class="btn btn-dark btn-sm add-scoop">Add scoop</button></div>
+      </article>
+
+      <article class="card" style="--bg:#FFE0A8; --scoop:#FFB84D">
+        <div class="card-art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#scoop"/></svg></div>
+        <h3>Mango Tango</h3>
+        <p>Ripe mango sorbet with a chili kick.</p>
+        <div class="card-foot"><span class="price">₱95</span><button type="button" class="btn btn-dark btn-sm add-scoop">Add scoop</button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== STORY ===== -->
+  <section id="story" class="story">
+    <div class="container story-inner">
+      <h2>Serious about fun.</h2>
+      <div class="story-text">
+        <p>We started with one freezer and a rule: every scoop should make you grin. Real milk, real fruit, no shortcuts, and names you'll want to say out loud.</p>
+        <div class="facts">
+          <div class="fact"><strong>Real milk</strong><span>From local farms</span></div>
+          <div class="fact"><strong>Daily churn</strong><span>Fresh every morning</span></div>
+          <div class="fact"><strong>No fillers</strong><span>Just the good stuff</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISIT + NEWSLETTER ===== -->
+  <section id="visit" class="visit container">
+    <div class="panel panel-mint">
+      <h2>Come say hi</h2>
+      <p>[YOUR SHOP ADDRESS]<br>Open daily, [OPENING HOURS]</p>
+      <a href="#visit" class="btn btn-dark">Get directions</a>
+    </div>
+
+    <form class="panel panel-pink" id="newsletter">
+      <h2 class="h-small">Get the scoop first</h2>
+      <p>New flavor drops, straight to your inbox.</p>
+      <label for="email">Email</label>
+      <div class="form-row">
+        <input id="email" type="email" placeholder="you@example.com" required>
+        <button type="submit" class="btn btn-pink">Subscribe</button>
+      </div>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="logo logo-light">dolce<span>drip</span></div>
+      <p>© 2026 Dolce Drip. Stay cool.</p>
+      <p class="footer-credit">Created by <strong>John Paulo S. Moral</strong></p>
+    </div>
+  </footer>
+
+  <!-- Reusable shapes: the scoop face used by the flavor cards -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="scoop" viewBox="0 0 120 120">
+      <circle cx="60" cy="62" r="42" fill="var(--scoop)" stroke="#3B1F1A" stroke-width="5"/>
+      <path d="M22 70 q8 18 16 0 q9 22 20 0 q10 18 20 0 q8 16 18 0" fill="var(--scoop)" stroke="#3B1F1A" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="48" cy="56" r="4.5" fill="#3B1F1A"/>
+      <circle cx="72" cy="56" r="4.5" fill="#3B1F1A"/>
+    </symbol>
+  </svg>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
